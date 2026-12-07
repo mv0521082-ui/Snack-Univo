@@ -191,7 +191,8 @@ botonComprar.addEventListener("click", () => {
     renderizarProductos();
 
     mensajeOperacion.textContent = "Compra realizada correctamente.";
-});
+}
+ );    
 
 // Reponer
 botonReponer.addEventListener("click", () => {

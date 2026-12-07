@@ -1,4 +1,13 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 let productos = [
     { id: 1, nombre: "Papas", categoria: "Snacks", precio: 1.25, stock: 10 },
     { id: 2, nombre: "Galletas", categoria: "Dulces", precio: 0.75, stock: 15 },
@@ -148,20 +157,22 @@ botonReponer.addEventListener("click", () => {
 buscador.addEventListener("input", renderizarProductos);
 filtroEstado.addEventListener("change", renderizarProductos);
 filtroMovimiento.addEventListener("change", renderizarHistorial);
-async function cargarProductosDesdeJSON() {
-    try {
-        const respuesta = await fetch("./inventario.Json");
-        if (!respuesta.ok)
-            return;
-        const datos = await respuesta.json();
-        if (Array.isArray(datos) && datos.length > 0) {
-            productos = datos;
-            renderizarProductos();
+function cargarProductosDesdeJSON() {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            const respuesta = yield fetch("./inventario.Json");
+            if (!respuesta.ok)
+                return;
+            const datos = yield respuesta.json();
+            if (Array.isArray(datos) && datos.length > 0) {
+                productos = datos;
+                renderizarProductos();
+            }
         }
-    }
-    catch {
-        // Mantiene el arreglo inicial si no se puede leer el JSON
-    }
+        catch (_a) {
+            // Mantiene el arreglo inicial si no se puede leer el JSON
+        }
+    });
 }
 // Inicialización
 renderizarProductos();
